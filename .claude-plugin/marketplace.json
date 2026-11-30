@@ -1,0 +1,14 @@
+{
+  "name": "agentic-project-workflow",
+  "description": "Project management and agent workflow built around Backlog.md.",
+  "owner": {
+    "name": "TungDinh09"
+  },
+  "plugins": [
+    {
+      "name": "agentic-project-workflow",
+      "source": "./plugins/agentic-project-workflow",
+      "description": "Agents, skills and hooks for a Backlog.md-based plan, execute and review workflow."
+    }
+  ]
+}

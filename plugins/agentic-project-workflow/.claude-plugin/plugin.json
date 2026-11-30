@@ -1,0 +1,9 @@
+{
+  "name": "agentic-project-workflow",
+  "version": "0.1.0",
+  "description": "Agents, skills and hooks for a Backlog.md-based plan, execute and review workflow.",
+  "author": {
+    "name": "TungDinh09"
+  },
+  "license": "MIT"
+}

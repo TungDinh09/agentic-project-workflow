@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/suggest_plan_to_backlog.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

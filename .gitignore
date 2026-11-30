@@ -1,0 +1,11 @@
+# Local drafts and plans
+_tmp/
+
+# Claude Code plan-mode files
+.claude/plans/
+
+# Claude Code local git worktrees
+.claude/worktrees/
+
+# Python bytecode
+__pycache__/

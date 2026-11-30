@@ -1,0 +1,17 @@
+project_name: "agentic-project-workflow"
+default_status: "To Do"
+statuses: ["To Do", "In Progress", "Done"]
+labels: ["risk:low", "risk:med", "risk:high", "model:haiku", "model:sonnet", "model:opus", "type:docs", "type:code", "type:test"]
+date_format: "yyyy-mm-dd"
+max_column_width: 20
+auto_open_browser: true
+default_port: 6420
+browser_hostname: "127.0.0.1"
+remote_operations: true
+auto_commit: false
+filesystem_only: false
+bypass_git_hooks: false
+check_active_branches: true
+active_branch_days: 30
+task_prefix: "task"
+definition_of_done: ["python -m scripts.lint <modifiedFiles> exit 0", "git status --porcelain --untracked-files=all and git diff --name-only main list only files in modifiedFiles", "task-reviewer (Sonnet, fresh context) reports every AC passed"]
