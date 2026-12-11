@@ -138,7 +138,11 @@ class TemplatesMatchRepositoryTest(unittest.TestCase):
     def test_same_set_of_files(self) -> None:
         scripts = {
             f"scripts/{relative}" for relative in files_under(ROOT / "scripts")
-        } - {"scripts/tests/test_init_project.py"}
+        } - {
+            # These test the plugin itself, so a set up project does not get them.
+            "scripts/tests/test_init_project.py",
+            "scripts/tests/test_check_drafts.py",
+        }
         expected = scripts | {"CLAUDE.md", "backlog/config.yml", "gitignore"}
         self.assertEqual(set(files_under(TEMPLATES)), expected)
 

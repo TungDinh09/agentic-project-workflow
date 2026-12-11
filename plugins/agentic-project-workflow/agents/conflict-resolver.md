@@ -1,7 +1,7 @@
 ---
 name: conflict-resolver
 description: "Resolves disagreements between agents. Use when agentic-project-workflow:draft-critic or agentic-project-workflow:task-reviewer conflicts with the draft or executor, or when Sonnet has failed twice."
-model: opus
+model: sonnet
 tools: Read, Grep, Glob, Bash, mcp__backlog__task_view, mcp__backlog__document_view, Skill
 ---
 

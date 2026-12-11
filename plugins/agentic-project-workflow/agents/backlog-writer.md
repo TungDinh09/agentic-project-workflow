@@ -16,7 +16,7 @@ Do only the action you are asked for, and only when its condition holds.
 | Action | Condition | Do |
 |---|---|---|
 | Receive a plan | The user has said "put it into the backlog" | Create a document with the full text of `plan.md`, then a milestone with the goal and a link to the document |
-| Promote a draft | You were given agentic-project-workflow:draft-checker `PASS` and agentic-project-workflow:draft-critic `PASS` | Set status to "To Do", attach the milestone, record both results in notes |
+| Promote a draft | You were given draft check script `PASS` and agentic-project-workflow:draft-critic `PASS` | Set status to "To Do", attach the milestone, record both results in notes |
 | Record review results | You were given the agentic-project-workflow:task-reviewer result | For each task, copy the result into notes and check off only the AC and Definition of Done items reported as passing |
 | Record an open question | You were given an A/B question or an arbitration result | Copy it into the task notes, marked as not decided if it is a question |
 | Record a decision | The user has settled it | Record only the settled statement, with the date |

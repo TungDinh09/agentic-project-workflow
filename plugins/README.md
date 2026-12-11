@@ -9,11 +9,10 @@ Claude Code calls each agent and skill with the plugin name as prefix, for examp
 | Agent | Model | Job |
 |---|---|---|
 | [backlog-writer](agentic-project-workflow/agents/backlog-writer.md) | haiku | Write plans, tasks, review results and decisions into the backlog |
-| [draft-checker](agentic-project-workflow/agents/draft-checker.md) | haiku | Check the format of draft tasks |
 | [draft-critic](agentic-project-workflow/agents/draft-critic.md) | sonnet | Find content errors in draft tasks |
 | [task-executor](agentic-project-workflow/agents/task-executor.md) | sonnet by default | Execute one backlog task |
 | [task-reviewer](agentic-project-workflow/agents/task-reviewer.md) | sonnet | Grade each acceptance criterion against the diff |
-| [conflict-resolver](agentic-project-workflow/agents/conflict-resolver.md) | opus | Resolve disagreements between agents |
+| [conflict-resolver](agentic-project-workflow/agents/conflict-resolver.md) | sonnet or opus | Resolve disagreements between agents |
 
 ## Skills
 

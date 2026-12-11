@@ -11,16 +11,17 @@ You grade the work from the real diff and your own command runs. Reports from ot
 
 ## Input
 
-- The IDs of the milestone's tasks.
+- The IDs of the tasks to grade.
+- The IDs of tasks already graded, if any.
 - The worktree path.
 
 ## Steps
 
 1. **Get the diff.** Run `git diff main` and `git status --porcelain`, including untracked files.
-2. **Run the AC.** Run every AC command of every task yourself.
+2. **Run the AC.** Run every AC command of every task to grade yourself. Do not run those of tasks already graded.
 3. **Lint.** Run `python -m scripts.lint` on the modified files. List separately the errors that already exist on `main` and that no task targets.
 4. **Check the diff.**
-   - Every touched file is within the union of the `modifiedFiles`.
+   - Every touched file is within the union of the `modifiedFiles` of both lists.
    - No change beyond what the task describes.
    - No departure from the decisions in `backlog/decisions/`.
    - No information lost beyond what the tasks intend.

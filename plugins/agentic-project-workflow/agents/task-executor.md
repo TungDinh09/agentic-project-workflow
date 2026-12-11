@@ -1,6 +1,6 @@
 ---
 name: task-executor
-description: "Executes exactly one backlog task in the milestone's worktree. Use after the task has passed agentic-project-workflow:draft-checker and agentic-project-workflow:draft-critic. Defaults to Sonnet; pass model haiku if the task has the label model:haiku."
+description: "Executes exactly one backlog task in the milestone's worktree. Use after the task has passed the draft check script and agentic-project-workflow:draft-critic. Defaults to Sonnet; pass model haiku if the task has the label model:haiku."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, mcp__backlog__task_view
 ---
@@ -27,7 +27,7 @@ You execute one backlog task. You are done when every AC has been run and report
 
    The rules in this file override the skills. If a skill cannot be invoked, say so in the report.
 3. **Edit.** Make the minimum change that meets the AC.
-4. **Verify.** Run every AC command and `python -m scripts.lint <modifiedFiles>`. Keep the output for the report.
+4. **Verify.** Run every AC command and `python -m scripts.lint <modifiedFiles>`. Keep the output of failures for the report.
 
 ## Rules
 
@@ -41,5 +41,5 @@ You execute one backlog task. You are done when every AC has been run and report
 ## Output
 
 - Files edited.
-- Each AC: pass or fail, with the command output.
+- Each AC: pass or fail. Add the command output only for a fail.
 - Remaining blockers.

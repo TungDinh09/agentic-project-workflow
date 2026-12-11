@@ -1,6 +1,6 @@
 ---
 name: draft-critic
-description: "Finds content errors in draft tasks (scope drift, departure from decisions, meaningless AC, overlapping tasks, wrong milestone grouping). Use after agentic-project-workflow:draft-checker passes the drafts."
+description: "Finds content errors in draft tasks (scope drift, departure from decisions, meaningless AC, overlapping tasks, wrong milestone grouping). Use after the draft check script passes the drafts."
 model: sonnet
 tools: Read, Grep, Glob, Bash, mcp__backlog__task_view, mcp__backlog__task_list, mcp__backlog__milestone_list, mcp__backlog__document_view, Skill
 ---
@@ -22,10 +22,10 @@ Apply all six checks to every draft.
 
 1. **Scope.** The draft asks for nothing beyond what `plan.md` describes.
 2. **Decisions.** The draft follows the settled decisions in `backlog/decisions/`.
-3. **AC.** Each AC measures the goal and its command is right (paths and strings exist). Run the read-only commands to find out.
+3. **AC.** Each AC measures the goal and its command is right (paths and strings exist). Run the read-only commands to find out. A command that already passes before the work measures nothing.
 4. **Overlap.** No two tasks edit the same place. No `dependencies` entry is missing.
 5. **Type.** The `type:` label matches `modifiedFiles`. A `type:code` task has a test file in `modifiedFiles`.
-6. **Coverage.** Every task in `plan.md` has a draft in the right milestone (`Milestone` section of the workflow).
+6. **Coverage.** Every task in `plan.md` has a draft, and every draft traces back to a task in `plan.md`, in the right milestone (`Milestone` section of the workflow).
 
 ## Rules
 

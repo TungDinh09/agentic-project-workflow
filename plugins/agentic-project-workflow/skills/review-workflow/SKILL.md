@@ -7,12 +7,12 @@ description: "Rules of the two-approval plan, execute and review workflow on Bac
 
 ## Overview
 
-The user approves twice: the intent (`plan.md`, `todo.md`) and the result (the milestone's tasks). Machines do the checking between the two approvals: `agentic-project-workflow:draft-checker`, `agentic-project-workflow:draft-critic`, lint, and `agentic-project-workflow:task-reviewer`.
+The user approves twice: the intent (`plan.md`, `todo.md`) and the result (the milestone's tasks). Machines do the checking between the two approvals: the draft check script, `agentic-project-workflow:draft-critic`, lint, and `agentic-project-workflow:task-reviewer`.
 
 ## Glossary
 
 - **AC**: acceptance criteria. Each AC comes with a command that checks it.
-- **`agentic-project-workflow:draft-checker`**: the agent that checks the format of a draft.
+- **Draft check script**: `check_drafts.py` of the `agentic-project-workflow:plan-to-backlog` skill, which checks the format of a draft.
 - **`agentic-project-workflow:draft-critic`**: the agent that looks for content errors in a draft before execution.
 - **`agentic-project-workflow:task-reviewer`**: an agent that runs in a fresh context and receives only the task, the AC and the diff.
 - **worktree**: a separate git checkout, apart from `main`.
@@ -33,11 +33,11 @@ flowchart TD
     O1["Opus: plan.md + todo.md in _tmp/plan-name"] --> U1(["User approval 1: read, edit, say put it into the backlog"]):::human
     U1 --> K["Haiku: plan.md into a document, create the milestone"]
     K --> O2["Opus: create drafts from todo.md, delete todo.md"]
-    O2 --> L["Haiku: agentic-project-workflow:draft-checker"]:::auto
+    O2 --> L["Script: check_drafts.py"]:::auto
     L -- FAIL --> O2
     L -- PASS --> C["Sonnet: agentic-project-workflow:draft-critic, reads decisions"]
     C -- FIX --> O2
-    C -- CONFLICT --> OX["Opus: agentic-project-workflow:conflict-resolver"]
+    C -- CONFLICT --> OX["Sonnet: agentic-project-workflow:conflict-resolver"]
     OX --> O2
     C -- PASS --> P["Haiku: promote drafts to tasks, attach the milestone"]
     P --> E["Executor chosen by model and type labels, stops at checkpoints"]
@@ -58,16 +58,15 @@ The main session runs `opusplan`: Opus in plan mode, Sonnet while coordinating.
 
 | Subagent | Model | Job |
 |---|---|---|
-| `agentic-project-workflow:draft-checker` | haiku | Check draft format |
 | `agentic-project-workflow:draft-critic` | sonnet | Check scope, AC, overlap |
 | `agentic-project-workflow:task-executor` | sonnet or haiku | Do one task |
 | `agentic-project-workflow:task-reviewer` | sonnet | Grade the AC on the diff |
 | `agentic-project-workflow:backlog-writer` | haiku | Write the backlog, results, decisions |
-| `agentic-project-workflow:conflict-resolver` | opus | Arbitrate conflicts |
+| `agentic-project-workflow:conflict-resolver` | sonnet or opus | Arbitrate conflicts |
 
 - Call `agentic-project-workflow:task-executor` with the model from the task's `model:` label.
 - After Haiku fails twice, switch to Sonnet.
-- After Sonnet fails twice, call `agentic-project-workflow:conflict-resolver`.
+- After Sonnet fails twice, call `agentic-project-workflow:conflict-resolver` with model `opus`.
 - `agentic-project-workflow:conflict-resolver` returns a decision or an A/B question. `agentic-project-workflow:backlog-writer` records it in the task notes.
 - `agentic-project-workflow:task-reviewer` receives only the task IDs and the worktree path.
 
@@ -105,14 +104,14 @@ The main session runs `opusplan`: Opus in plan mode, Sonnet while coordinating.
 
 - Definition of Done: lint exits 0, every touched file is in `modifiedFiles`, and `agentic-project-workflow:task-reviewer` reports every AC as passing.
 - Closing a task: `agentic-project-workflow:backlog-writer` checks off the AC and Definition of Done according to the result of `agentic-project-workflow:task-reviewer`. It sets `Done` after the user has merged.
-- `agentic-project-workflow:draft-checker` checks that all fields are present, each AC has a command, all labels are present, and the draft traces back to a task in `plan.md`.
+- The draft check script checks that all fields are present, each AC has a command, all labels are present, and the draft names a task number of `plan.md`. `agentic-project-workflow:draft-critic` checks that the content matches that task.
 - The skills for each `type:` are listed in the `Task type` section of `CLAUDE.md`.
 
 ## Backlog
 
 | Collection | Content | Written by |
 |---|---|---|
-| drafts | Tasks waiting for `agentic-project-workflow:draft-checker` and `agentic-project-workflow:draft-critic` | Opus creates, Haiku fixes format |
+| drafts | Tasks waiting for the draft check script and `agentic-project-workflow:draft-critic` | Opus creates and fixes |
 | tasks | Passed drafts, with review results | Haiku |
 | milestones | One milestone per plan | Haiku |
 | docs | `plan.md` | Haiku |
@@ -141,5 +140,5 @@ When the user has settled an open question in the notes, it is recorded as a dec
 ## Verification
 
 - `task_list(milestone=<name>)` returns every task of `plan.md`, each with `risk:`, `model:`, `type:` and `modifiedFiles`.
-- Each task has the results of `agentic-project-workflow:draft-checker`, `agentic-project-workflow:draft-critic` and `agentic-project-workflow:task-reviewer` in its notes.
+- Each task has the results of the draft check script, `agentic-project-workflow:draft-critic` and `agentic-project-workflow:task-reviewer` in its notes.
 - `git status --porcelain --untracked-files=all` and `git diff --name-only main` stay within the union of the milestone's `modifiedFiles`.
